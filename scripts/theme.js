@@ -1,24 +1,23 @@
 document.addEventListener('DOMContentLoaded', () => {
     const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-    if (!themeToggle || !themeIcon) return;
+    if (!themeToggle) return;
+
+    // The site has no stylesheet, so dark mode is the browser's own dark rendering
+    // (black page, light text, light links), switched on via color-scheme on <html>.
+    // The toggle is a plain text link that names the theme it switches *to*.
+    const applyTheme = (theme) => {
+        document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+        themeToggle.textContent = theme === 'dark' ? 'light' : 'dark';
+    };
 
     const currentTheme = localStorage.getItem('theme');
-    
-    if (currentTheme) {
-        document.body.setAttribute('data-theme', currentTheme);
-        if (currentTheme === 'dark') {
-            themeIcon.className = 'fa-solid fa-sun';
-        } else {
-            themeIcon.className = 'fa-solid fa-moon';
-        }
-    }
+    if (currentTheme) applyTheme(currentTheme);
 
     themeToggle.addEventListener('click', (e) => {
         e.preventDefault();
         if (document.getElementById('theme-transition-overlay')) return; // prevent spamming
 
-        const oldTheme = document.body.getAttribute('data-theme') || 'light';
+        const oldTheme = document.documentElement.style.colorScheme === 'dark' ? 'dark' : 'light';
         let targetTheme = oldTheme === 'light' ? 'dark' : 'light';
 
         // Rare easter-egg transition: mostly do the normal instant theme flip.
@@ -26,19 +25,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const USE_ANIMATION = Math.random() < BLOCK_TRANSITION_PROBABILITY;
 
         if (!USE_ANIMATION) {
-            if (targetTheme === 'dark') {
-                document.body.setAttribute('data-theme', 'dark');
-                themeIcon.className = 'fa-solid fa-sun';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                document.body.removeAttribute('data-theme');
-                themeIcon.className = 'fa-solid fa-moon';
-                localStorage.setItem('theme', 'light');
-            }
+            applyTheme(targetTheme);
+            localStorage.setItem('theme', targetTheme);
             return;
         }
 
-        // 1. Visually freeze the current page by cloning it into a full-screen overlay mask
+        // 1. Visually freeze the current page by cloning it into a full-screen overlay mask.
+        //    The page colors live on <html> as light-dark() pairs keyed off its color-scheme,
+        //    which the clone does not sit under once the theme flips. So the overlay pins the
+        //    old color-scheme (for the light-dark() link underlines inside the clone) and
+        //    copies <html>'s resolved background and text color, read before the swap --
+        //    otherwise the frozen copy would flip along with the real page.
         const overlay = document.createElement('div');
         overlay.id = 'theme-transition-overlay';
         const frozenViewportWidth = document.documentElement.clientWidth;
@@ -51,23 +48,23 @@ document.addEventListener('DOMContentLoaded', () => {
         overlay.style.zIndex = '99999';
         overlay.style.pointerEvents = 'none';
         overlay.style.overflow = 'hidden';
-        
+        const rootStyle = getComputedStyle(document.documentElement);
+        overlay.style.colorScheme = oldTheme;
+        overlay.style.backgroundColor = rootStyle.backgroundColor;
+        overlay.style.color = rootStyle.color;
+
+        // The clone is laid over exactly where <body> sits right now, inside the browser's
+        // default margin (getBoundingClientRect already accounts for scrolling).
         const clone = document.body.cloneNode(true);
         clone.id = '';
-        const frozenScrollX = Math.round(window.scrollX);
-        const frozenScrollY = Math.round(window.scrollY);
-        
-        clone.style.position = 'fixed';
-        clone.style.top = '0';
-        clone.style.left = '0';
+        const bodyRect = document.body.getBoundingClientRect();
+
+        clone.style.position = 'absolute';
+        clone.style.top = `${bodyRect.top}px`;
+        clone.style.left = `${bodyRect.left}px`;
         clone.style.margin = '0';
-        clone.style.padding = '0';
-        clone.style.boxSizing = 'border-box';
-        clone.style.width = `${frozenViewportWidth}px`;
-        clone.style.height = `${frozenViewportHeight}px`;
-        clone.style.overflow = 'hidden';
-        clone.style.transform = `translate(${-frozenScrollX}px, ${-frozenScrollY}px)`;
-        
+        clone.style.width = `${bodyRect.width}px`;
+
         clone.style.transition = 'none';
         const cloneElems = clone.querySelectorAll('*');
         for (let el of cloneElems) el.style.transition = 'none';
@@ -86,15 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
             el.style.transition = 'none';
         }
 
-        if (targetTheme === 'dark') {
-            document.body.setAttribute('data-theme', 'dark');
-            themeIcon.className = 'fa-solid fa-sun';
-            localStorage.setItem('theme', 'dark');
-        } else {
-            document.body.removeAttribute('data-theme');
-            themeIcon.className = 'fa-solid fa-moon';
-            localStorage.setItem('theme', 'light');
-        }
+        applyTheme(targetTheme);
+        localStorage.setItem('theme', targetTheme);
 
         // 3. One frame later, reveal the new theme under the frozen clone using a block-mask spread.
         requestAnimationFrame(() => {

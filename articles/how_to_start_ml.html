@@ -18,17 +18,20 @@
         </script>
 
         <link rel="icon" type="image/png" href="../images/candle.jpg">
-        <base target="_blank">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Articles</title>
-    <link rel="stylesheet" href="../styles/site.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        html { background: light-dark(#efebe4, #211f1b); color: light-dark(#1f1f1f, #e8e3da); }
+        a { color: inherit; text-decoration-color: light-dark(#6f7a4c, #a4ad7e); text-underline-offset: 2px; }
+        a:hover { color: gray; }
+    </style>
 </head>
-<body class="article-page">
-    <a href="#" id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode" style="position: absolute; top: 20px; left: 20px;"><i id="theme-icon" class="fa-solid fa-moon"></i></a>
+<body style="font-family: Verdana, Geneva, sans-serif; line-height: 1.6;">
+    <div align="right"><a href="#" id="theme-toggle">dark</a></div>
+
+    <div style="max-width: 800px; margin: 0 auto;">
     <h1>How to start with Machine Learning?</h1>
     <i>Last edited: 12th September 2025</i>
     <p>
@@ -41,16 +44,16 @@
     <h2>Table of Contents</h2>
     <ul>
         <li>
-            <a href="#why-ml" target="_self">Why ML (brief)?</a>
+            <a href="#why-ml">Why ML (brief)?</a>
         </li>
         <li>
-            <a href="#courses" target="_self">Courses</a>
+            <a href="#courses">Courses</a>
         </li>
         <li>
-            <a href="#capstone" target="_self">Capstone Project</a>
+            <a href="#capstone">Capstone Project</a>
         </li>
         <li>
-            <a href="#caveats" target="_self">Caveats</a>
+            <a href="#caveats">Caveats</a>
         </li>
     </ul>
 
@@ -75,7 +78,7 @@
         I also believe that entry level ML positions will become much harder in the coming years (like
         SWE roles) and now is a great time to get into the field. Finally, I think the field is still ripe
         to harvest, i.e., it will continue to be relevant in the near future. Please read the
-        <a href="#caveats" target="_self">Caveats</a> section before anything else.
+        <a href="#caveats">Caveats</a> section before anything else.
     </p>
 
     <h3 id="courses">Courses</h3>
@@ -90,8 +93,7 @@
         I finished the ML specialization in about 10 days, but was doing the course full-time. I think it
         is a great introduction and touches the surface of several algorithms & applications. The DL
         specialization took much more time (about 3 months), but I was doing it with a full semester's
-        course load<span class="special-hover"><sup>1</sup><span class="tooltip">I especially enjoyed
-        writing the BPTT for an LSTM layer in numpy</span></span>. This course is more technical and
+        course load<sup title="I especially enjoyed writing the BPTT for an LSTM layer in numpy">1</sup>. This course is more technical and
         assumes prior knowledge in linear algebra and statistics. Though for both of these courses, I would
         say that undergraduate level courses in these topics would be sufficient. You can start earlier as
         well, it might take more time to learn and do the course.
@@ -171,6 +173,8 @@
         faculty position would be as hard / as easy as a CS faculty position, depending on the institute.
         I do not have any strong opinions on this part.
     </p>
+
+    </div>
 
     <!-- Script to Handle Theme Toggling -->
     <script src="../scripts/theme.js"></script>

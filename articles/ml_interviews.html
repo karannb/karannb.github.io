@@ -15,17 +15,20 @@
         </script>
 
         <link rel="icon" type="image/png" href="../images/candle.jpg">
-        <base target="_blank">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Articles</title>
-    <link rel="stylesheet" href="../styles/site.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        html { background: light-dark(#efebe4, #211f1b); color: light-dark(#1f1f1f, #e8e3da); }
+        a { color: inherit; text-decoration-color: light-dark(#6f7a4c, #a4ad7e); text-underline-offset: 2px; }
+        a:hover { color: gray; }
+    </style>
 </head>
-<body class="article-page">
-    <a href="#" id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode" style="position: absolute; top: 20px; left: 20px;"><i id="theme-icon" class="fa-solid fa-moon"></i></a>
+<body style="font-family: Verdana, Geneva, sans-serif; line-height: 1.6;">
+    <div align="right"><a href="#" id="theme-toggle">dark</a></div>
+
+    <div style="max-width: 800px; margin: 0 auto;">
     <h1>How to prepare for Machine Learning (Research) Interviews?</h1>
     <i>Last edited: 24th December 2025</i>
     <p>
@@ -44,29 +47,29 @@
     <h2>Table of Contents</h2>
     <ul>
         <li>
-            <a href="#overview" target="_self">Overview / General advice</a>
+            <a href="#overview">Overview / General advice</a>
         </li>
         <li>
-            <a href="#cv" target="_self">CV / Résumé shortlisting</a>
+            <a href="#cv">CV / Résumé shortlisting</a>
         </li>
         <li>
-            <a href="#ml_rounds" target="_self">ML Rounds</a>
+            <a href="#ml_rounds">ML Rounds</a>
         </li>
         <li>
-            <a href="#coding_rounds" target="_self">Coding Rounds</a>
+            <a href="#coding_rounds">Coding Rounds</a>
         </li>
         <li>
-            <a href="#final_rounds" target="_self">Final Rounds</a>
+            <a href="#final_rounds">Final Rounds</a>
         </li>
     </ul>
 
     <h3 id="overview">Overview / General advice</h3>
     <p>
         These interviews typically follow a structured process, with the exact details varying by company.
-        Usually, there will be a a <a href="#cv" target="_self">résumé screen</a>, followed by a couple of
-        <a href="#ml_rounds" target="_self">ML rounds</a> and / or
-        <a href="#coding_rounds" target="_self">coding rounds</a>, and finally some
-        <a href="#final_rounds" target="_self">logistics / HR rounds</a>. This process can take anywhere
+        Usually, there will be a a <a href="#cv">résumé screen</a>, followed by a couple of
+        <a href="#ml_rounds">ML rounds</a> and / or
+        <a href="#coding_rounds">coding rounds</a>, and finally some
+        <a href="#final_rounds">logistics / HR rounds</a>. This process can take anywhere
         from 2 weeks to a bit over a month, depending on the company's and your availability.
         <b>Important:</b> Its quite likely that your first round will be a recruiter call, do not forget to
         get as many details about the process as possible.
@@ -219,6 +222,8 @@
         All the best!
     </p>
 
+
+    </div>
 
     <!-- Script to Handle Theme Toggling -->
     <script src="../scripts/theme.js"></script>

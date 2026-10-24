@@ -18,17 +18,20 @@
         </script>
 
         <link rel="icon" type="image/png" href="../images/candle.jpg">
-        <base target="_blank">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Articles</title>
-    <link rel="stylesheet" href="../styles/site.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        html { background: light-dark(#efebe4, #211f1b); color: light-dark(#1f1f1f, #e8e3da); }
+        a { color: inherit; text-decoration-color: light-dark(#6f7a4c, #a4ad7e); text-underline-offset: 2px; }
+        a:hover { color: gray; }
+    </style>
 </head>
-<body class="article-page">
-    <a href="#" id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode" style="position: absolute; top: 20px; left: 20px;"><i id="theme-icon" class="fa-solid fa-moon"></i></a>
+<body style="font-family: Verdana, Geneva, sans-serif; line-height: 1.6;">
+    <div align="right"><a href="#" id="theme-toggle">dark</a></div>
+
+    <div style="max-width: 800px; margin: 0 auto;">
     <h1>MS CS Applications in the USA</h1>
     <i>Last edited: 15th April 2026</i>
     <p>
@@ -52,25 +55,25 @@
     <h2>Table of Contents</h2>
     <ul>
         <!-- <li>
-            <a href="#overview" target="_self">Overview</a>
+            <a href="#overview">Overview</a>
         </li> -->
         <li>
-            <a href="#gre-and-toefl" target="_self">GRE & TOEFL</a>
+            <a href="#gre-and-toefl">GRE & TOEFL</a>
         </li>
         <li>
-            <a href="#academics" target="_self">Academics</a>
+            <a href="#academics">Academics</a>
         </li>
         <li>
-            <a href="#sop" target="_self">Statement of Purpose (SoP)</a>
+            <a href="#sop">Statement of Purpose (SoP)</a>
         </li>
         <li>
-            <a href="#lors" target="_self">Letters of Recommendation</a>
+            <a href="#lors">Letters of Recommendation</a>
         </li>
         <li>
-            <a href="#research" target="_self">Research</a>
+            <a href="#research">Research</a>
         </li>
         <li>
-            <a href="#workex" target="_self">Work Experience</a>
+            <a href="#workex">Work Experience</a>
         </li>
     </ul>
 
@@ -173,8 +176,7 @@
         This was probably not a major factor in decisions at the time of DAGAP I think (it is a subsection
         not a section). However, the landscape has definitely shifted over the years. Much more for AI
         related fields, but also for other subfields in CS, like networks or
-        systems<span class="special-hover"><sup>1</sup><span class="tooltip">Maybe not as much for
-        theory</span></span>. I think even then, the guidelines there are still correct.
+        systems<sup title="Maybe not as much for theory">1</sup>. I think even then, the guidelines there are still correct.
     </p>
     <p>
         I think some form of research experience is now an unwritten requirement for most top schools.
@@ -201,6 +203,8 @@
         GDM posts the opening when its open. Top IIT / IISc professors are also more than willing to host
         students for a year or so.
     </p>
+
+    </div>
 
     <!-- Script to Handle Theme Toggling -->
     <script src="../scripts/theme.js"></script>

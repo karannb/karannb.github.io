@@ -18,17 +18,20 @@
         </script>
 
         <link rel="icon" type="image/png" href="../images/candle.jpg">
-        <base target="_blank">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Articles</title>
-    <link rel="stylesheet" href="../styles/site.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        html { background: light-dark(#efebe4, #211f1b); color: light-dark(#1f1f1f, #e8e3da); }
+        a { color: inherit; text-decoration-color: light-dark(#6f7a4c, #a4ad7e); text-underline-offset: 2px; }
+        a:hover { color: gray; }
+    </style>
 </head>
-<body class="article-page">
-    <a href="#" id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode" style="position: absolute; top: 20px; left: 20px;"><i id="theme-icon" class="fa-solid fa-moon"></i></a>
+<body style="font-family: Verdana, Geneva, sans-serif; line-height: 1.6;">
+    <div align="right"><a href="#" id="theme-toggle">dark</a></div>
+
+    <div style="max-width: 800px; margin: 0 auto;">
     <h1>Restoring dates for images</h1>
     <i>Last edited: 19th October 2025</i>
     <p>
@@ -48,19 +51,19 @@
     <h2>Steps</h2>
     <ol start="0">
         <li>
-            <a href="#basecase" target="_self">Base Case</a>
+            <a href="#basecase">Base Case</a>
         </li>
         <li>
-            <a href="#segregate" target="_self">Segregate</a>
+            <a href="#segregate">Segregate</a>
         </li>
         <li>
-            <a href="#exif" target="_self">EXIF</a>
+            <a href="#exif">EXIF</a>
         </li>
         <li>
-            <a href="#move" target="_self">Move</a>
+            <a href="#move">Move</a>
         </li>
         <li>
-            <a href="#com" target="_self">com. stuff</a>
+            <a href="#com">com. stuff</a>
         </li>
     </ol>
 
@@ -402,6 +405,8 @@ if __name__ == "__main__":
         </details>
     </p>
 
+
+    </div>
 
     <!-- Script to Handle Theme Toggling -->
     <script src="../scripts/theme.js"></script>
