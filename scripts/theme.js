@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clone.style.top = `${bodyRect.top}px`;
         clone.style.left = `${bodyRect.left}px`;
         clone.style.margin = '0';
+        clone.style.boxSizing = 'border-box'; // <body> has padding; the rect width includes it
         clone.style.width = `${bodyRect.width}px`;
 
         clone.style.transition = 'none';
