@@ -1,0 +1,18 @@
+/* The site's font is Verdana. Macs, Windows and iPhones have it; Android doesn't, and quietly
+   shows Roboto when asked for it (its font list says verdana = sans-serif), so a fallback listed
+   after Verdana in font-family is never reached there. Instead, define "Verdana" here: the
+   device's real one if it has the file (local), otherwise DejaVu Sans, the closest free font
+   (same letter height, widths within about 1%). Each file is downloaded only if it is needed.
+   Verdana itself is licensed, so it can't be hosted here. No styling in this file, only fonts.
+
+   The .woff2 files are DejaVu Sans 2.37 cut down to Latin letters and punctuation:
+   pyftsubset DejaVuSans.ttf --flavor=woff2 --layout-features='kern,liga,mark,mkmk,ccmp,locl' \
+     --unicodes="U+20-7E,U+A0-17F,U+2010-2027,U+2030-203A,U+20AC,U+2122,U+2190-2193,U+2212" */
+@font-face { font-family: Verdana; font-display: swap;
+             src: local("Verdana"), url(DejaVuSans.woff2) format("woff2"); }
+@font-face { font-family: Verdana; font-display: swap; font-weight: bold;
+             src: local("Verdana Bold"), local("Verdana-Bold"), url(DejaVuSans-Bold.woff2) format("woff2"); }
+@font-face { font-family: Verdana; font-display: swap; font-style: italic;
+             src: local("Verdana Italic"), local("Verdana-Italic"), url(DejaVuSans-Oblique.woff2) format("woff2"); }
+@font-face { font-family: Verdana; font-display: swap; font-weight: bold; font-style: italic;
+             src: local("Verdana Bold Italic"), local("Verdana-BoldItalic"), url(DejaVuSans-BoldOblique.woff2) format("woff2"); }
